@@ -1,0 +1,7 @@
+.metals/
+.vscode/
+formal/
+*.f
+*.fir
+*.anno.json
+WriteBackChecker.sv
