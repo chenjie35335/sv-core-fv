@@ -58,6 +58,7 @@ module testbench (
       .mem_write_data(mem_write_data)
   );
 
+  // CheckCSRs is disabled in config.json: this generated checker has no CSR update ports.
   ActionChecker spec (
       .clock(clock),
       .reset(reset),

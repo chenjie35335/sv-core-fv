@@ -6676,254 +6676,254 @@ endmodule
 module CheckerWithAction(
   input         clock,
   input         reset,
-  input         io_instCommit_valid, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input         io_instCommit_excp, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [31:0] io_instCommit_inst, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [31:0] io_instCommit_pc, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [31:0] io_instCommit_npc, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [4:0]  io_writeback_rs1Addr, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [4:0]  io_writeback_rs2Addr, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [31:0] io_writeback_rs1Data, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [31:0] io_writeback_rs2Data, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [4:0]  io_writeback_rdAddr, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [31:0] io_writeback_rdData, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input         io_mem_read_valid, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [31:0] io_mem_read_addr, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [5:0]  io_mem_read_memWidth, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [31:0] io_mem_read_data, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input         io_mem_write_valid, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [31:0] io_mem_write_addr, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [5:0]  io_mem_write_memWidth, // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
-  input  [31:0] io_mem_write_data // @[src/main/scala/rvspeccore/checker/Checker.scala 206:14]
+  input         io_instCommit_valid, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input         io_instCommit_excp, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [31:0] io_instCommit_inst, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [31:0] io_instCommit_pc, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [31:0] io_instCommit_npc, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [4:0]  io_writeback_rs1Addr, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [4:0]  io_writeback_rs2Addr, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [31:0] io_writeback_rs1Data, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [31:0] io_writeback_rs2Data, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [4:0]  io_writeback_rdAddr, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [31:0] io_writeback_rdData, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input         io_mem_read_valid, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [31:0] io_mem_read_addr, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [5:0]  io_mem_read_memWidth, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [31:0] io_mem_read_data, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input         io_mem_write_valid, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [31:0] io_mem_write_addr, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [5:0]  io_mem_write_memWidth, // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
+  input  [31:0] io_mem_write_data // @[src/main/scala/rvspeccore/checker/Checker.scala 215:14]
 );
-  wire [31:0] specCore_io_inst; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire  specCore_io_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire  specCore_io_mem_read_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_mem_read_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [5:0] specCore_io_mem_read_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_mem_read_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire  specCore_io_mem_write_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_mem_write_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [5:0] specCore_io_mem_write_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_mem_write_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_pc; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_0; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_1; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_2; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_4; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_5; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_6; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_7; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_8; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_9; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_10; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_11; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_12; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_13; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_14; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_15; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_16; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_17; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_18; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_19; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_20; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_21; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_22; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_23; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_24; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_25; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_26; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_27; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_28; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_29; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_30; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_now_reg_31; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_pc; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_0; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_1; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_2; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_4; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_5; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_6; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_7; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_8; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_9; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_10; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_11; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_12; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_13; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_14; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_15; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_16; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_17; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_18; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_19; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_20; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_21; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_22; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_23; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_24; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_25; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_26; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_27; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_28; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_29; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_30; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_next_reg_31; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire  specCore_io_commit_exception; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire  specCore_io_commit_readRs1; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [4:0] specCore_io_commit_rs1Addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire  specCore_io_commit_readRs2; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [4:0] specCore_io_commit_rs2Addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [4:0] specCore_io_commit_rdAddr; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire [31:0] specCore_io_commit_rdData; // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
-  wire  loadQueue_clock; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire  loadQueue_reset; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire  loadQueue_io_enq_ready; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire  loadQueue_io_enq_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire [31:0] loadQueue_io_enq_bits_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire [31:0] loadQueue_io_enq_bits_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire [5:0] loadQueue_io_enq_bits_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire  loadQueue_io_deq_ready; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire  loadQueue_io_deq_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire [31:0] loadQueue_io_deq_bits_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire [31:0] loadQueue_io_deq_bits_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire [5:0] loadQueue_io_deq_bits_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
-  wire  storeQueue_clock; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire  storeQueue_reset; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire  storeQueue_io_enq_ready; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire  storeQueue_io_enq_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire [31:0] storeQueue_io_enq_bits_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire [31:0] storeQueue_io_enq_bits_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire [5:0] storeQueue_io_enq_bits_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire  storeQueue_io_deq_ready; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire  storeQueue_io_deq_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire [31:0] storeQueue_io_deq_bits_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire [31:0] storeQueue_io_deq_bits_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire [5:0] storeQueue_io_deq_bits_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
-  wire [31:0] _GEN_0 = 5'h0 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_1 = 5'h1 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_2 = 5'h2 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_3 = 5'h3 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_4 = 5'h4 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_5 = 5'h5 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_6 = 5'h6 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_7 = 5'h7 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_8 = 5'h8 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_9 = 5'h9 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_10 = 5'ha == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_11 = 5'hb == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_12 = 5'hc == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_13 = 5'hd == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_14 = 5'he == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_15 = 5'hf == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_16 = 5'h10 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_17 = 5'h11 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_18 = 5'h12 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_19 = 5'h13 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_20 = 5'h14 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_21 = 5'h15 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_22 = 5'h16 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_23 = 5'h17 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_24 = 5'h18 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_25 = 5'h19 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_26 = 5'h1a == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_27 = 5'h1b == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_28 = 5'h1c == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_29 = 5'h1d == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_30 = 5'h1e == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_31 = 5'h1f == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 221:45 224:{45,45}]
-  wire [31:0] _GEN_32 = 5'h0 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_0; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_33 = 5'h1 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_1; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_34 = 5'h2 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_2; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_35 = 5'h3 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_36 = 5'h4 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_4; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_37 = 5'h5 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_5; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_38 = 5'h6 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_6; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_39 = 5'h7 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_7; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_40 = 5'h8 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_8; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_41 = 5'h9 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_9; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_42 = 5'ha == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_10; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_43 = 5'hb == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_11; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_44 = 5'hc == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_12; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_45 = 5'hd == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_13; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_46 = 5'he == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_14; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_47 = 5'hf == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_15; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_48 = 5'h10 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_16; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_49 = 5'h11 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_17; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_50 = 5'h12 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_18; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_51 = 5'h13 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_19; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_52 = 5'h14 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_20; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_53 = 5'h15 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_21; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_54 = 5'h16 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_22; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_55 = 5'h17 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_23; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_56 = 5'h18 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_24; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_57 = 5'h19 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_25; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_58 = 5'h1a == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_26; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_59 = 5'h1b == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_27; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_60 = 5'h1c == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_28; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_61 = 5'h1d == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_29; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_62 = 5'h1e == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_30; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire [31:0] _GEN_63 = 5'h1f == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_31; // @[src/main/scala/rvspeccore/checker/Checker.scala 227:{47,47}]
-  wire  ignoreMem = io_instCommit_valid & (io_instCommit_excp | ~io_instCommit_valid); // @[src/main/scala/rvspeccore/checker/Checker.scala 247:41]
-  wire  _T_1 = ~io_instCommit_excp; // @[src/main/scala/rvspeccore/checker/Checker.scala 257:14]
-  wire  _T_3 = ~reset; // @[src/main/scala/rvspeccore/checker/Checker.scala 257:13]
-  wire  _T_4 = ~(~io_instCommit_excp); // @[src/main/scala/rvspeccore/checker/Checker.scala 257:13]
+  wire [31:0] specCore_io_inst; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire  specCore_io_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire  specCore_io_mem_read_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_mem_read_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [5:0] specCore_io_mem_read_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_mem_read_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire  specCore_io_mem_write_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_mem_write_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [5:0] specCore_io_mem_write_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_mem_write_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_pc; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_0; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_1; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_2; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_4; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_5; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_6; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_7; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_8; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_9; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_10; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_11; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_12; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_13; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_14; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_15; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_16; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_17; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_18; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_19; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_20; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_21; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_22; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_23; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_24; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_25; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_26; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_27; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_28; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_29; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_30; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_now_reg_31; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_pc; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_0; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_1; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_2; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_4; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_5; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_6; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_7; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_8; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_9; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_10; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_11; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_12; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_13; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_14; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_15; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_16; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_17; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_18; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_19; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_20; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_21; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_22; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_23; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_24; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_25; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_26; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_27; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_28; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_29; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_30; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_next_reg_31; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire  specCore_io_commit_exception; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire  specCore_io_commit_readRs1; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [4:0] specCore_io_commit_rs1Addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire  specCore_io_commit_readRs2; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [4:0] specCore_io_commit_rs2Addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [4:0] specCore_io_commit_rdAddr; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire [31:0] specCore_io_commit_rdData; // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
+  wire  loadQueue_clock; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire  loadQueue_reset; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire  loadQueue_io_enq_ready; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire  loadQueue_io_enq_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire [31:0] loadQueue_io_enq_bits_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire [31:0] loadQueue_io_enq_bits_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire [5:0] loadQueue_io_enq_bits_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire  loadQueue_io_deq_ready; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire  loadQueue_io_deq_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire [31:0] loadQueue_io_deq_bits_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire [31:0] loadQueue_io_deq_bits_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire [5:0] loadQueue_io_deq_bits_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
+  wire  storeQueue_clock; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire  storeQueue_reset; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire  storeQueue_io_enq_ready; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire  storeQueue_io_enq_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire [31:0] storeQueue_io_enq_bits_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire [31:0] storeQueue_io_enq_bits_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire [5:0] storeQueue_io_enq_bits_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire  storeQueue_io_deq_ready; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire  storeQueue_io_deq_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire [31:0] storeQueue_io_deq_bits_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire [31:0] storeQueue_io_deq_bits_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire [5:0] storeQueue_io_deq_bits_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
+  wire [31:0] _GEN_0 = 5'h0 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_1 = 5'h1 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_2 = 5'h2 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_3 = 5'h3 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_4 = 5'h4 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_5 = 5'h5 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_6 = 5'h6 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_7 = 5'h7 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_8 = 5'h8 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_9 = 5'h9 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_10 = 5'ha == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_11 = 5'hb == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_12 = 5'hc == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_13 = 5'hd == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_14 = 5'he == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_15 = 5'hf == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_16 = 5'h10 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_17 = 5'h11 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_18 = 5'h12 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_19 = 5'h13 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_20 = 5'h14 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_21 = 5'h15 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_22 = 5'h16 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_23 = 5'h17 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_24 = 5'h18 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_25 = 5'h19 == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_26 = 5'h1a == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_27 = 5'h1b == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_28 = 5'h1c == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_29 = 5'h1d == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_30 = 5'h1e == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_31 = 5'h1f == io_writeback_rs1Addr ? io_writeback_rs1Data : 32'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 232:45 235:{45,45}]
+  wire [31:0] _GEN_32 = 5'h0 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_0; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_33 = 5'h1 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_1; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_34 = 5'h2 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_2; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_35 = 5'h3 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_36 = 5'h4 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_4; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_37 = 5'h5 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_5; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_38 = 5'h6 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_6; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_39 = 5'h7 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_7; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_40 = 5'h8 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_8; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_41 = 5'h9 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_9; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_42 = 5'ha == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_10; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_43 = 5'hb == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_11; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_44 = 5'hc == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_12; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_45 = 5'hd == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_13; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_46 = 5'he == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_14; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_47 = 5'hf == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_15; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_48 = 5'h10 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_16; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_49 = 5'h11 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_17; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_50 = 5'h12 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_18; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_51 = 5'h13 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_19; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_52 = 5'h14 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_20; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_53 = 5'h15 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_21; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_54 = 5'h16 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_22; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_55 = 5'h17 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_23; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_56 = 5'h18 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_24; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_57 = 5'h19 == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_25; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_58 = 5'h1a == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_26; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_59 = 5'h1b == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_27; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_60 = 5'h1c == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_28; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_61 = 5'h1d == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_29; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_62 = 5'h1e == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_30; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire [31:0] _GEN_63 = 5'h1f == io_writeback_rs2Addr ? io_writeback_rs2Data : _GEN_31; // @[src/main/scala/rvspeccore/checker/Checker.scala 238:{47,47}]
+  wire  ignoreMem = io_instCommit_valid & (io_instCommit_excp | ~io_instCommit_valid); // @[src/main/scala/rvspeccore/checker/Checker.scala 258:41]
+  wire  _T_1 = ~io_instCommit_excp; // @[src/main/scala/rvspeccore/checker/Checker.scala 268:14]
+  wire  _T_3 = ~reset; // @[src/main/scala/rvspeccore/checker/Checker.scala 268:13]
+  wire  _T_4 = ~(~io_instCommit_excp); // @[src/main/scala/rvspeccore/checker/Checker.scala 268:13]
   wire [63:0] _storeDataMask_T_1 = 6'h8 == specCore_io_mem_write_memWidth ? 64'hff : 64'h0; // @[src/main/scala/rvspeccore/core/tool/LoadStore.scala 43:32]
   wire [63:0] _storeDataMask_T_3 = 6'h10 == specCore_io_mem_write_memWidth ? 64'hffff : _storeDataMask_T_1; // @[src/main/scala/rvspeccore/core/tool/LoadStore.scala 43:32]
   wire [63:0] _storeDataMask_T_5 = 6'h20 == specCore_io_mem_write_memWidth ? 64'hffffffff : _storeDataMask_T_3; // @[src/main/scala/rvspeccore/core/tool/LoadStore.scala 43:32]
   wire [6:0] _GEN_128 = {{1'd0}, specCore_io_mem_write_memWidth}; // @[src/main/scala/rvspeccore/core/tool/LoadStore.scala 43:32]
   wire [63:0] storeDataMask = 7'h40 == _GEN_128 ? 64'hffffffffffffffff : _storeDataMask_T_5; // @[src/main/scala/rvspeccore/core/tool/LoadStore.scala 43:32]
-  wire [31:0] _T_25 = storeQueue_io_deq_bits_data ^ specCore_io_mem_write_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 274:54]
-  wire [63:0] _GEN_129 = {{32'd0}, _T_25}; // @[src/main/scala/rvspeccore/checker/Checker.scala 274:86]
-  wire [63:0] _T_26 = _GEN_129 & storeDataMask; // @[src/main/scala/rvspeccore/checker/Checker.scala 274:86]
-  wire  _T_39 = ~specCore_io_commit_exception; // @[src/main/scala/rvspeccore/checker/Checker.scala 305:10]
-  wire  _T_44 = io_writeback_rdAddr != 5'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 307:32]
-  wire [31:0] _GEN_96 = specCore_io_next_reg_0; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_97 = 5'h1 == io_writeback_rdAddr ? specCore_io_next_reg_1 : _GEN_96; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_98 = 5'h2 == io_writeback_rdAddr ? specCore_io_next_reg_2 : _GEN_97; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_99 = 5'h3 == io_writeback_rdAddr ? specCore_io_next_reg_3 : _GEN_98; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_100 = 5'h4 == io_writeback_rdAddr ? specCore_io_next_reg_4 : _GEN_99; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_101 = 5'h5 == io_writeback_rdAddr ? specCore_io_next_reg_5 : _GEN_100; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_102 = 5'h6 == io_writeback_rdAddr ? specCore_io_next_reg_6 : _GEN_101; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_103 = 5'h7 == io_writeback_rdAddr ? specCore_io_next_reg_7 : _GEN_102; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_104 = 5'h8 == io_writeback_rdAddr ? specCore_io_next_reg_8 : _GEN_103; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_105 = 5'h9 == io_writeback_rdAddr ? specCore_io_next_reg_9 : _GEN_104; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_106 = 5'ha == io_writeback_rdAddr ? specCore_io_next_reg_10 : _GEN_105; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_107 = 5'hb == io_writeback_rdAddr ? specCore_io_next_reg_11 : _GEN_106; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_108 = 5'hc == io_writeback_rdAddr ? specCore_io_next_reg_12 : _GEN_107; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_109 = 5'hd == io_writeback_rdAddr ? specCore_io_next_reg_13 : _GEN_108; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_110 = 5'he == io_writeback_rdAddr ? specCore_io_next_reg_14 : _GEN_109; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_111 = 5'hf == io_writeback_rdAddr ? specCore_io_next_reg_15 : _GEN_110; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_112 = 5'h10 == io_writeback_rdAddr ? specCore_io_next_reg_16 : _GEN_111; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_113 = 5'h11 == io_writeback_rdAddr ? specCore_io_next_reg_17 : _GEN_112; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_114 = 5'h12 == io_writeback_rdAddr ? specCore_io_next_reg_18 : _GEN_113; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_115 = 5'h13 == io_writeback_rdAddr ? specCore_io_next_reg_19 : _GEN_114; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_116 = 5'h14 == io_writeback_rdAddr ? specCore_io_next_reg_20 : _GEN_115; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_117 = 5'h15 == io_writeback_rdAddr ? specCore_io_next_reg_21 : _GEN_116; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_118 = 5'h16 == io_writeback_rdAddr ? specCore_io_next_reg_22 : _GEN_117; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_119 = 5'h17 == io_writeback_rdAddr ? specCore_io_next_reg_23 : _GEN_118; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_120 = 5'h18 == io_writeback_rdAddr ? specCore_io_next_reg_24 : _GEN_119; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_121 = 5'h19 == io_writeback_rdAddr ? specCore_io_next_reg_25 : _GEN_120; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_122 = 5'h1a == io_writeback_rdAddr ? specCore_io_next_reg_26 : _GEN_121; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_123 = 5'h1b == io_writeback_rdAddr ? specCore_io_next_reg_27 : _GEN_122; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_124 = 5'h1c == io_writeback_rdAddr ? specCore_io_next_reg_28 : _GEN_123; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_125 = 5'h1d == io_writeback_rdAddr ? specCore_io_next_reg_29 : _GEN_124; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_126 = 5'h1e == io_writeback_rdAddr ? specCore_io_next_reg_30 : _GEN_125; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire [31:0] _GEN_127 = 5'h1f == io_writeback_rdAddr ? specCore_io_next_reg_31 : _GEN_126; // @[src/main/scala/rvspeccore/checker/Checker.scala 309:{46,46}]
-  wire  _T_53 = io_writeback_rs1Addr == 5'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 314:45]
-  wire  _T_62 = io_writeback_rs2Addr == 5'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 320:45]
-  wire  _GEN_130 = specCore_io_mem_read_valid & ~reset; // @[src/main/scala/rvspeccore/checker/Checker.scala 257:13]
-  wire  _GEN_133 = specCore_io_mem_write_valid & _T_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 270:13]
-  wire  _GEN_137 = io_instCommit_valid & _T_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 301:39]
-  wire  _GEN_139 = io_instCommit_valid & _T_39; // @[src/main/scala/rvspeccore/checker/Checker.scala 306:13]
-  wire  _GEN_143 = _GEN_139 & _T_44; // @[src/main/scala/rvspeccore/checker/Checker.scala 308:15]
-  wire  _GEN_144 = _GEN_139 & _T_44 & _T_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 308:15]
-  wire  _GEN_153 = _GEN_139 & specCore_io_commit_readRs1; // @[src/main/scala/rvspeccore/checker/Checker.scala 315:17]
-  wire  _GEN_165 = _GEN_139 & specCore_io_commit_readRs2; // @[src/main/scala/rvspeccore/checker/Checker.scala 321:17]
-  RiscvTrans specCore ( // @[src/main/scala/rvspeccore/checker/Checker.scala 220:24]
+  wire [31:0] _T_25 = storeQueue_io_deq_bits_data ^ specCore_io_mem_write_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 285:54]
+  wire [63:0] _GEN_129 = {{32'd0}, _T_25}; // @[src/main/scala/rvspeccore/checker/Checker.scala 285:86]
+  wire [63:0] _T_26 = _GEN_129 & storeDataMask; // @[src/main/scala/rvspeccore/checker/Checker.scala 285:86]
+  wire  _T_39 = ~specCore_io_commit_exception; // @[src/main/scala/rvspeccore/checker/Checker.scala 332:10]
+  wire  _T_44 = io_writeback_rdAddr != 5'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 334:32]
+  wire [31:0] _GEN_96 = specCore_io_next_reg_0; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_97 = 5'h1 == io_writeback_rdAddr ? specCore_io_next_reg_1 : _GEN_96; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_98 = 5'h2 == io_writeback_rdAddr ? specCore_io_next_reg_2 : _GEN_97; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_99 = 5'h3 == io_writeback_rdAddr ? specCore_io_next_reg_3 : _GEN_98; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_100 = 5'h4 == io_writeback_rdAddr ? specCore_io_next_reg_4 : _GEN_99; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_101 = 5'h5 == io_writeback_rdAddr ? specCore_io_next_reg_5 : _GEN_100; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_102 = 5'h6 == io_writeback_rdAddr ? specCore_io_next_reg_6 : _GEN_101; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_103 = 5'h7 == io_writeback_rdAddr ? specCore_io_next_reg_7 : _GEN_102; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_104 = 5'h8 == io_writeback_rdAddr ? specCore_io_next_reg_8 : _GEN_103; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_105 = 5'h9 == io_writeback_rdAddr ? specCore_io_next_reg_9 : _GEN_104; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_106 = 5'ha == io_writeback_rdAddr ? specCore_io_next_reg_10 : _GEN_105; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_107 = 5'hb == io_writeback_rdAddr ? specCore_io_next_reg_11 : _GEN_106; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_108 = 5'hc == io_writeback_rdAddr ? specCore_io_next_reg_12 : _GEN_107; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_109 = 5'hd == io_writeback_rdAddr ? specCore_io_next_reg_13 : _GEN_108; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_110 = 5'he == io_writeback_rdAddr ? specCore_io_next_reg_14 : _GEN_109; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_111 = 5'hf == io_writeback_rdAddr ? specCore_io_next_reg_15 : _GEN_110; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_112 = 5'h10 == io_writeback_rdAddr ? specCore_io_next_reg_16 : _GEN_111; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_113 = 5'h11 == io_writeback_rdAddr ? specCore_io_next_reg_17 : _GEN_112; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_114 = 5'h12 == io_writeback_rdAddr ? specCore_io_next_reg_18 : _GEN_113; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_115 = 5'h13 == io_writeback_rdAddr ? specCore_io_next_reg_19 : _GEN_114; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_116 = 5'h14 == io_writeback_rdAddr ? specCore_io_next_reg_20 : _GEN_115; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_117 = 5'h15 == io_writeback_rdAddr ? specCore_io_next_reg_21 : _GEN_116; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_118 = 5'h16 == io_writeback_rdAddr ? specCore_io_next_reg_22 : _GEN_117; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_119 = 5'h17 == io_writeback_rdAddr ? specCore_io_next_reg_23 : _GEN_118; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_120 = 5'h18 == io_writeback_rdAddr ? specCore_io_next_reg_24 : _GEN_119; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_121 = 5'h19 == io_writeback_rdAddr ? specCore_io_next_reg_25 : _GEN_120; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_122 = 5'h1a == io_writeback_rdAddr ? specCore_io_next_reg_26 : _GEN_121; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_123 = 5'h1b == io_writeback_rdAddr ? specCore_io_next_reg_27 : _GEN_122; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_124 = 5'h1c == io_writeback_rdAddr ? specCore_io_next_reg_28 : _GEN_123; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_125 = 5'h1d == io_writeback_rdAddr ? specCore_io_next_reg_29 : _GEN_124; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_126 = 5'h1e == io_writeback_rdAddr ? specCore_io_next_reg_30 : _GEN_125; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire [31:0] _GEN_127 = 5'h1f == io_writeback_rdAddr ? specCore_io_next_reg_31 : _GEN_126; // @[src/main/scala/rvspeccore/checker/Checker.scala 336:{46,46}]
+  wire  _T_53 = io_writeback_rs1Addr == 5'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 341:45]
+  wire  _T_62 = io_writeback_rs2Addr == 5'h0; // @[src/main/scala/rvspeccore/checker/Checker.scala 347:45]
+  wire  _GEN_130 = specCore_io_mem_read_valid & ~reset; // @[src/main/scala/rvspeccore/checker/Checker.scala 268:13]
+  wire  _GEN_133 = specCore_io_mem_write_valid & _T_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 281:13]
+  wire  _GEN_137 = io_instCommit_valid & _T_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 312:39]
+  wire  _GEN_139 = io_instCommit_valid & _T_39; // @[src/main/scala/rvspeccore/checker/Checker.scala 333:13]
+  wire  _GEN_143 = _GEN_139 & _T_44; // @[src/main/scala/rvspeccore/checker/Checker.scala 335:15]
+  wire  _GEN_144 = _GEN_139 & _T_44 & _T_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 335:15]
+  wire  _GEN_153 = _GEN_139 & specCore_io_commit_readRs1; // @[src/main/scala/rvspeccore/checker/Checker.scala 342:17]
+  wire  _GEN_165 = _GEN_139 & specCore_io_commit_readRs2; // @[src/main/scala/rvspeccore/checker/Checker.scala 348:17]
+  RiscvTrans specCore ( // @[src/main/scala/rvspeccore/checker/Checker.scala 231:24]
     .io_inst(specCore_io_inst),
     .io_valid(specCore_io_valid),
     .io_mem_read_valid(specCore_io_mem_read_valid),
@@ -7008,7 +7008,7 @@ module CheckerWithAction(
     .io_commit_rdAddr(specCore_io_commit_rdAddr),
     .io_commit_rdData(specCore_io_commit_rdData)
   );
-  Queue loadQueue ( // @[src/main/scala/rvspeccore/checker/Checker.scala 248:27]
+  Queue loadQueue ( // @[src/main/scala/rvspeccore/checker/Checker.scala 259:27]
     .clock(loadQueue_clock),
     .reset(loadQueue_reset),
     .io_enq_ready(loadQueue_io_enq_ready),
@@ -7022,7 +7022,7 @@ module CheckerWithAction(
     .io_deq_bits_data(loadQueue_io_deq_bits_data),
     .io_deq_bits_memWidth(loadQueue_io_deq_bits_memWidth)
   );
-  Queue storeQueue ( // @[src/main/scala/rvspeccore/checker/Checker.scala 262:28]
+  Queue storeQueue ( // @[src/main/scala/rvspeccore/checker/Checker.scala 273:28]
     .clock(storeQueue_clock),
     .reset(storeQueue_reset),
     .io_enq_ready(storeQueue_io_enq_ready),
@@ -7036,63 +7036,63 @@ module CheckerWithAction(
     .io_deq_bits_data(storeQueue_io_deq_bits_data),
     .io_deq_bits_memWidth(storeQueue_io_deq_bits_memWidth)
   );
-  assign specCore_io_inst = io_instCommit_inst; // @[src/main/scala/rvspeccore/checker/Checker.scala 230:21]
-  assign specCore_io_valid = io_instCommit_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 215:39]
-  assign specCore_io_mem_read_data = loadQueue_io_deq_bits_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 255:28]
-  assign specCore_io_now_pc = io_instCommit_pc; // @[src/main/scala/rvspeccore/checker/Checker.scala 223:45]
-  assign specCore_io_now_reg_0 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_32 : _GEN_0; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_1 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_33 : _GEN_1; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_2 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_34 : _GEN_2; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_3 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_35 : _GEN_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_4 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_36 : _GEN_4; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_5 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_37 : _GEN_5; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_6 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_38 : _GEN_6; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_7 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_39 : _GEN_7; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_8 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_40 : _GEN_8; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_9 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_41 : _GEN_9; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_10 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_42 : _GEN_10; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_11 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_43 : _GEN_11; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_12 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_44 : _GEN_12; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_13 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_45 : _GEN_13; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_14 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_46 : _GEN_14; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_15 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_47 : _GEN_15; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_16 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_48 : _GEN_16; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_17 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_49 : _GEN_17; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_18 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_50 : _GEN_18; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_19 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_51 : _GEN_19; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_20 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_52 : _GEN_20; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_21 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_53 : _GEN_21; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_22 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_54 : _GEN_22; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_23 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_55 : _GEN_23; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_24 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_56 : _GEN_24; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_25 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_57 : _GEN_25; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_26 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_58 : _GEN_26; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_27 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_59 : _GEN_27; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_28 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_60 : _GEN_28; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_29 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_61 : _GEN_29; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_30 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_62 : _GEN_30; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
-  assign specCore_io_now_reg_31 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_63 : _GEN_31; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:55]
+  assign specCore_io_inst = io_instCommit_inst; // @[src/main/scala/rvspeccore/checker/Checker.scala 241:21]
+  assign specCore_io_valid = io_instCommit_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 226:39]
+  assign specCore_io_mem_read_data = loadQueue_io_deq_bits_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 266:28]
+  assign specCore_io_now_pc = io_instCommit_pc; // @[src/main/scala/rvspeccore/checker/Checker.scala 234:45]
+  assign specCore_io_now_reg_0 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_32 : _GEN_0; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_1 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_33 : _GEN_1; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_2 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_34 : _GEN_2; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_3 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_35 : _GEN_3; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_4 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_36 : _GEN_4; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_5 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_37 : _GEN_5; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_6 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_38 : _GEN_6; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_7 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_39 : _GEN_7; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_8 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_40 : _GEN_8; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_9 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_41 : _GEN_9; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_10 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_42 : _GEN_10; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_11 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_43 : _GEN_11; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_12 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_44 : _GEN_12; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_13 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_45 : _GEN_13; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_14 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_46 : _GEN_14; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_15 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_47 : _GEN_15; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_16 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_48 : _GEN_16; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_17 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_49 : _GEN_17; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_18 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_50 : _GEN_18; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_19 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_51 : _GEN_19; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_20 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_52 : _GEN_20; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_21 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_53 : _GEN_21; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_22 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_54 : _GEN_22; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_23 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_55 : _GEN_23; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_24 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_56 : _GEN_24; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_25 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_57 : _GEN_25; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_26 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_58 : _GEN_26; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_27 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_59 : _GEN_27; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_28 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_60 : _GEN_28; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_29 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_61 : _GEN_29; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_30 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_62 : _GEN_30; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
+  assign specCore_io_now_reg_31 = io_writeback_rs1Addr != io_writeback_rs2Addr ? _GEN_63 : _GEN_31; // @[src/main/scala/rvspeccore/checker/Checker.scala 237:55]
   assign loadQueue_clock = clock;
   assign loadQueue_reset = reset;
-  assign loadQueue_io_enq_valid = io_mem_read_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 249:36]
-  assign loadQueue_io_enq_bits_addr = io_mem_read_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 250:36]
-  assign loadQueue_io_enq_bits_data = io_mem_read_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 251:36]
-  assign loadQueue_io_enq_bits_memWidth = io_mem_read_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 252:36]
-  assign loadQueue_io_deq_ready = specCore_io_mem_read_valid | ignoreMem; // @[src/main/scala/rvspeccore/checker/Checker.scala 254:50]
+  assign loadQueue_io_enq_valid = io_mem_read_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 260:36]
+  assign loadQueue_io_enq_bits_addr = io_mem_read_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 261:36]
+  assign loadQueue_io_enq_bits_data = io_mem_read_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 262:36]
+  assign loadQueue_io_enq_bits_memWidth = io_mem_read_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 263:36]
+  assign loadQueue_io_deq_ready = specCore_io_mem_read_valid | ignoreMem; // @[src/main/scala/rvspeccore/checker/Checker.scala 265:50]
   assign storeQueue_clock = clock;
   assign storeQueue_reset = reset;
-  assign storeQueue_io_enq_valid = io_mem_write_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 263:37]
-  assign storeQueue_io_enq_bits_addr = io_mem_write_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 264:37]
-  assign storeQueue_io_enq_bits_data = io_mem_write_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 265:37]
-  assign storeQueue_io_enq_bits_memWidth = io_mem_write_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 266:37]
-  assign storeQueue_io_deq_ready = specCore_io_mem_write_valid | ignoreMem; // @[src/main/scala/rvspeccore/checker/Checker.scala 268:52]
+  assign storeQueue_io_enq_valid = io_mem_write_valid; // @[src/main/scala/rvspeccore/checker/Checker.scala 274:37]
+  assign storeQueue_io_enq_bits_addr = io_mem_write_addr; // @[src/main/scala/rvspeccore/checker/Checker.scala 275:37]
+  assign storeQueue_io_enq_bits_data = io_mem_write_data; // @[src/main/scala/rvspeccore/checker/Checker.scala 276:37]
+  assign storeQueue_io_enq_bits_memWidth = io_mem_write_memWidth; // @[src/main/scala/rvspeccore/checker/Checker.scala 277:37]
+  assign storeQueue_io_deq_ready = specCore_io_mem_write_valid | ignoreMem; // @[src/main/scala/rvspeccore/checker/Checker.scala 279:52]
   always @(posedge clock) begin
     `ifndef SYNTHESIS
     `ifdef PRINTF_COND
       if (`PRINTF_COND) begin
     `endif
         if (specCore_io_mem_read_valid & ~reset & ~(~io_instCommit_excp)) begin
-          $fwrite(32'h80000002,"Assertion failed\n    at Checker.scala:257 assert(!regDelay(io.instCommit.excp))\n"); // @[src/main/scala/rvspeccore/checker/Checker.scala 257:13]
+          $fwrite(32'h80000002,"Assertion failed\n    at Checker.scala:268 assert(!regDelay(io.instCommit.excp))\n"); // @[src/main/scala/rvspeccore/checker/Checker.scala 268:13]
         end
     `ifdef PRINTF_COND
       end
@@ -7104,8 +7104,8 @@ module CheckerWithAction(
     `endif
         if (_GEN_130 & ~(loadQueue_io_deq_bits_addr == specCore_io_mem_read_addr)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:258 assert(regDelay(loadQueue.io.deq.bits.addr) === regDelay(specMem.read.addr))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 258:13]
+            "Assertion failed\n    at Checker.scala:269 assert(regDelay(loadQueue.io.deq.bits.addr) === regDelay(specMem.read.addr))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 269:13]
         end
     `ifdef PRINTF_COND
       end
@@ -7117,8 +7117,8 @@ module CheckerWithAction(
     `endif
         if (_GEN_130 & ~(loadQueue_io_deq_bits_memWidth == specCore_io_mem_read_memWidth)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:259 assert(regDelay(loadQueue.io.deq.bits.memWidth) === regDelay(specMem.read.memWidth))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 259:13]
+            "Assertion failed\n    at Checker.scala:270 assert(regDelay(loadQueue.io.deq.bits.memWidth) === regDelay(specMem.read.memWidth))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 270:13]
         end
     `ifdef PRINTF_COND
       end
@@ -7129,7 +7129,7 @@ module CheckerWithAction(
       if (`PRINTF_COND) begin
     `endif
         if (specCore_io_mem_write_valid & _T_3 & _T_4) begin
-          $fwrite(32'h80000002,"Assertion failed\n    at Checker.scala:270 assert(!regDelay(io.instCommit.excp))\n"); // @[src/main/scala/rvspeccore/checker/Checker.scala 270:13]
+          $fwrite(32'h80000002,"Assertion failed\n    at Checker.scala:281 assert(!regDelay(io.instCommit.excp))\n"); // @[src/main/scala/rvspeccore/checker/Checker.scala 281:13]
         end
     `ifdef PRINTF_COND
       end
@@ -7141,8 +7141,8 @@ module CheckerWithAction(
     `endif
         if (_GEN_133 & ~(storeQueue_io_deq_bits_addr == specCore_io_mem_write_addr)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:271 assert(regDelay(storeQueue.io.deq.bits.addr) === regDelay(specMem.write.addr))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 271:13]
+            "Assertion failed\n    at Checker.scala:282 assert(regDelay(storeQueue.io.deq.bits.addr) === regDelay(specMem.write.addr))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 282:13]
         end
     `ifdef PRINTF_COND
       end
@@ -7154,8 +7154,8 @@ module CheckerWithAction(
     `endif
         if (_GEN_133 & ~(storeQueue_io_deq_bits_memWidth == specCore_io_mem_write_memWidth)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:272 assert(regDelay(storeQueue.io.deq.bits.memWidth) === regDelay(specMem.write.memWidth))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 272:13]
+            "Assertion failed\n    at Checker.scala:283 assert(regDelay(storeQueue.io.deq.bits.memWidth) === regDelay(specMem.write.memWidth))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 283:13]
         end
     `ifdef PRINTF_COND
       end
@@ -7167,8 +7167,8 @@ module CheckerWithAction(
     `endif
         if (_GEN_133 & ~(_T_26 == 64'h0)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:274 assert(((regDelay(storeQueue.io.deq.bits.data) ^ regDelay(specMem.write.data)) & storeDataMask) === 0.U)\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 274:13]
+            "Assertion failed\n    at Checker.scala:285 assert(((regDelay(storeQueue.io.deq.bits.data) ^ regDelay(specMem.write.data)) & storeDataMask) === 0.U)\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 285:13]
         end
     `ifdef PRINTF_COND
       end
@@ -7180,8 +7180,8 @@ module CheckerWithAction(
     `endif
         if (io_instCommit_valid & _T_3 & ~(io_instCommit_npc == specCore_io_next_pc)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:301 if (config.formal.checkNPC) assert(regDelay(io.instCommit.npc) === regDelay(specNPC))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 301:39]
+            "Assertion failed\n    at Checker.scala:312 if (config.formal.checkNPC) assert(regDelay(io.instCommit.npc) === regDelay(specNPC))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 312:39]
         end
     `ifdef PRINTF_COND
       end
@@ -7193,8 +7193,8 @@ module CheckerWithAction(
     `endif
         if (_GEN_137 & ~(io_instCommit_excp == specCore_io_commit_exception)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:303 assert(regDelay(io.instCommit.excp) === regDelay(specCommit.exception))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 303:11]
+            "Assertion failed\n    at Checker.scala:314 assert(regDelay(io.instCommit.excp) === regDelay(specCommit.exception))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 314:11]
         end
     `ifdef PRINTF_COND
       end
@@ -7206,8 +7206,8 @@ module CheckerWithAction(
     `endif
         if (io_instCommit_valid & _T_39 & _T_3 & ~(io_writeback_rdAddr == specCore_io_commit_rdAddr)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:306 assert(regDelay(io.writeback.rdAddr) === regDelay(specCommit.rdAddr))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 306:13]
+            "Assertion failed\n    at Checker.scala:333 assert(regDelay(io.writeback.rdAddr) === regDelay(specCommit.rdAddr))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 333:13]
         end
     `ifdef PRINTF_COND
       end
@@ -7219,8 +7219,8 @@ module CheckerWithAction(
     `endif
         if (_GEN_139 & _T_44 & _T_3 & ~(io_writeback_rdData == specCore_io_commit_rdData)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:308 assert(regDelay(io.writeback.rdData) === regDelay(specCommit.rdData))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 308:15]
+            "Assertion failed\n    at Checker.scala:335 assert(regDelay(io.writeback.rdData) === regDelay(specCommit.rdData))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 335:15]
         end
     `ifdef PRINTF_COND
       end
@@ -7232,8 +7232,8 @@ module CheckerWithAction(
     `endif
         if (_GEN_144 & ~(io_writeback_rdData == _GEN_127)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:309 assert(regDelay(io.writeback.rdData) === regDelay(specCore.io.next.reg(io.writeback.rdAddr)))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 309:15]
+            "Assertion failed\n    at Checker.scala:336 assert(regDelay(io.writeback.rdData) === regDelay(specCore.io.next.reg(io.writeback.rdAddr)))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 336:15]
         end
     `ifdef PRINTF_COND
       end
@@ -7245,7 +7245,7 @@ module CheckerWithAction(
     `endif
         if (_GEN_139 & specCore_io_commit_readRs1 & _T_53 & _T_3 & ~(io_writeback_rs1Data == 32'h0)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:315 assert(regDelay(io.writeback.rs1Data) === 0.U)\n"); // @[src/main/scala/rvspeccore/checker/Checker.scala 315:17]
+            "Assertion failed\n    at Checker.scala:342 assert(regDelay(io.writeback.rs1Data) === 0.U)\n"); // @[src/main/scala/rvspeccore/checker/Checker.scala 342:17]
         end
     `ifdef PRINTF_COND
       end
@@ -7257,8 +7257,8 @@ module CheckerWithAction(
     `endif
         if (_GEN_153 & _T_3 & ~(io_writeback_rs1Addr == specCore_io_commit_rs1Addr)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:317 assert(regDelay(io.writeback.rs1Addr) === regDelay(specCommit.rs1Addr))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 317:15]
+            "Assertion failed\n    at Checker.scala:344 assert(regDelay(io.writeback.rs1Addr) === regDelay(specCommit.rs1Addr))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 344:15]
         end
     `ifdef PRINTF_COND
       end
@@ -7270,7 +7270,7 @@ module CheckerWithAction(
     `endif
         if (_GEN_139 & specCore_io_commit_readRs2 & _T_62 & _T_3 & ~(io_writeback_rs2Data == 32'h0)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:321 assert(regDelay(io.writeback.rs2Data) === 0.U)\n"); // @[src/main/scala/rvspeccore/checker/Checker.scala 321:17]
+            "Assertion failed\n    at Checker.scala:348 assert(regDelay(io.writeback.rs2Data) === 0.U)\n"); // @[src/main/scala/rvspeccore/checker/Checker.scala 348:17]
         end
     `ifdef PRINTF_COND
       end
@@ -7282,8 +7282,8 @@ module CheckerWithAction(
     `endif
         if (_GEN_165 & _T_3 & ~(io_writeback_rs2Addr == specCore_io_commit_rs2Addr)) begin
           $fwrite(32'h80000002,
-            "Assertion failed\n    at Checker.scala:323 assert(regDelay(io.writeback.rs2Addr) === regDelay(specCommit.rs2Addr))\n"
-            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 323:15]
+            "Assertion failed\n    at Checker.scala:350 assert(regDelay(io.writeback.rs2Addr) === regDelay(specCommit.rs2Addr))\n"
+            ); // @[src/main/scala/rvspeccore/checker/Checker.scala 350:15]
         end
     `ifdef PRINTF_COND
       end
@@ -7293,67 +7293,67 @@ module CheckerWithAction(
   always @(posedge clock) begin
     //
     if (specCore_io_mem_read_valid & ~reset) begin
-      assert(~io_instCommit_excp); // @[src/main/scala/rvspeccore/checker/Checker.scala 257:13]
+      assert(~io_instCommit_excp); // @[src/main/scala/rvspeccore/checker/Checker.scala 268:13]
     end
     //
     if (specCore_io_mem_read_valid & _T_3) begin
-      assert(loadQueue_io_deq_bits_addr == specCore_io_mem_read_addr); // @[src/main/scala/rvspeccore/checker/Checker.scala 258:13]
+      assert(loadQueue_io_deq_bits_addr == specCore_io_mem_read_addr); // @[src/main/scala/rvspeccore/checker/Checker.scala 269:13]
     end
     //
     if (specCore_io_mem_read_valid & _T_3) begin
-      assert(loadQueue_io_deq_bits_memWidth == specCore_io_mem_read_memWidth); // @[src/main/scala/rvspeccore/checker/Checker.scala 259:13]
+      assert(loadQueue_io_deq_bits_memWidth == specCore_io_mem_read_memWidth); // @[src/main/scala/rvspeccore/checker/Checker.scala 270:13]
     end
     //
     if (specCore_io_mem_write_valid & _T_3) begin
-      assert(_T_1); // @[src/main/scala/rvspeccore/checker/Checker.scala 270:13]
+      assert(_T_1); // @[src/main/scala/rvspeccore/checker/Checker.scala 281:13]
     end
     //
     if (specCore_io_mem_write_valid & _T_3) begin
-      assert(storeQueue_io_deq_bits_addr == specCore_io_mem_write_addr); // @[src/main/scala/rvspeccore/checker/Checker.scala 271:13]
+      assert(storeQueue_io_deq_bits_addr == specCore_io_mem_write_addr); // @[src/main/scala/rvspeccore/checker/Checker.scala 282:13]
     end
     //
     if (specCore_io_mem_write_valid & _T_3) begin
-      assert(storeQueue_io_deq_bits_memWidth == specCore_io_mem_write_memWidth); // @[src/main/scala/rvspeccore/checker/Checker.scala 272:13]
+      assert(storeQueue_io_deq_bits_memWidth == specCore_io_mem_write_memWidth); // @[src/main/scala/rvspeccore/checker/Checker.scala 283:13]
     end
     //
     if (specCore_io_mem_write_valid & _T_3) begin
-      assert(_T_26 == 64'h0); // @[src/main/scala/rvspeccore/checker/Checker.scala 274:13]
+      assert(_T_26 == 64'h0); // @[src/main/scala/rvspeccore/checker/Checker.scala 285:13]
     end
     //
     if (io_instCommit_valid & _T_3) begin
-      assert(io_instCommit_npc == specCore_io_next_pc); // @[src/main/scala/rvspeccore/checker/Checker.scala 301:39]
+      assert(io_instCommit_npc == specCore_io_next_pc); // @[src/main/scala/rvspeccore/checker/Checker.scala 312:39]
     end
     //
     if (io_instCommit_valid & _T_3) begin
-      assert(io_instCommit_excp == specCore_io_commit_exception); // @[src/main/scala/rvspeccore/checker/Checker.scala 303:11]
+      assert(io_instCommit_excp == specCore_io_commit_exception); // @[src/main/scala/rvspeccore/checker/Checker.scala 314:11]
     end
     //
     if (io_instCommit_valid & _T_39 & _T_3) begin
-      assert(io_writeback_rdAddr == specCore_io_commit_rdAddr); // @[src/main/scala/rvspeccore/checker/Checker.scala 306:13]
+      assert(io_writeback_rdAddr == specCore_io_commit_rdAddr); // @[src/main/scala/rvspeccore/checker/Checker.scala 333:13]
     end
     //
     if (_GEN_139 & _T_44 & _T_3) begin
-      assert(io_writeback_rdData == specCore_io_commit_rdData); // @[src/main/scala/rvspeccore/checker/Checker.scala 308:15]
+      assert(io_writeback_rdData == specCore_io_commit_rdData); // @[src/main/scala/rvspeccore/checker/Checker.scala 335:15]
     end
     //
     if (_GEN_143 & _T_3) begin
-      assert(io_writeback_rdData == _GEN_127); // @[src/main/scala/rvspeccore/checker/Checker.scala 309:15]
+      assert(io_writeback_rdData == _GEN_127); // @[src/main/scala/rvspeccore/checker/Checker.scala 336:15]
     end
     //
     if (_GEN_139 & specCore_io_commit_readRs1 & _T_53 & _T_3) begin
-      assert(io_writeback_rs1Data == 32'h0); // @[src/main/scala/rvspeccore/checker/Checker.scala 315:17]
+      assert(io_writeback_rs1Data == 32'h0); // @[src/main/scala/rvspeccore/checker/Checker.scala 342:17]
     end
     //
     if (_GEN_153 & _T_3) begin
-      assert(io_writeback_rs1Addr == specCore_io_commit_rs1Addr); // @[src/main/scala/rvspeccore/checker/Checker.scala 317:15]
+      assert(io_writeback_rs1Addr == specCore_io_commit_rs1Addr); // @[src/main/scala/rvspeccore/checker/Checker.scala 344:15]
     end
     //
     if (_GEN_139 & specCore_io_commit_readRs2 & _T_62 & _T_3) begin
-      assert(io_writeback_rs2Data == 32'h0); // @[src/main/scala/rvspeccore/checker/Checker.scala 321:17]
+      assert(io_writeback_rs2Data == 32'h0); // @[src/main/scala/rvspeccore/checker/Checker.scala 348:17]
     end
     //
     if (_GEN_165 & _T_3) begin
-      assert(io_writeback_rs2Addr == specCore_io_commit_rs2Addr); // @[src/main/scala/rvspeccore/checker/Checker.scala 323:15]
+      assert(io_writeback_rs2Addr == specCore_io_commit_rs2Addr); // @[src/main/scala/rvspeccore/checker/Checker.scala 350:15]
     end
   end
 endmodule
@@ -7383,28 +7383,28 @@ module ActionChecker(
   input  [5:0]  mem_write_memWidth, // @[sv-core/src/main/scala/svcore/Wrapper.scala 526:54]
   input  [31:0] mem_write_data // @[sv-core/src/main/scala/svcore/Wrapper.scala 526:54]
 );
-  wire  check_clock; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire  check_reset; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire  check_io_instCommit_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire  check_io_instCommit_excp; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [31:0] check_io_instCommit_inst; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [31:0] check_io_instCommit_pc; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [31:0] check_io_instCommit_npc; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [4:0] check_io_writeback_rs1Addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [4:0] check_io_writeback_rs2Addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [31:0] check_io_writeback_rs1Data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [31:0] check_io_writeback_rs2Data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [4:0] check_io_writeback_rdAddr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [31:0] check_io_writeback_rdData; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire  check_io_mem_read_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [31:0] check_io_mem_read_addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [5:0] check_io_mem_read_memWidth; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [31:0] check_io_mem_read_data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire  check_io_mem_write_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [31:0] check_io_mem_write_addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [5:0] check_io_mem_write_memWidth; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  wire [31:0] check_io_mem_write_data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
-  CheckerWithAction check ( // @[sv-core/src/main/scala/svcore/Wrapper.scala 530:21]
+  wire  check_clock; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire  check_reset; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire  check_io_instCommit_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire  check_io_instCommit_excp; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [31:0] check_io_instCommit_inst; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [31:0] check_io_instCommit_pc; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [31:0] check_io_instCommit_npc; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [4:0] check_io_writeback_rs1Addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [4:0] check_io_writeback_rs2Addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [31:0] check_io_writeback_rs1Data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [31:0] check_io_writeback_rs2Data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [4:0] check_io_writeback_rdAddr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [31:0] check_io_writeback_rdData; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire  check_io_mem_read_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [31:0] check_io_mem_read_addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [5:0] check_io_mem_read_memWidth; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [31:0] check_io_mem_read_data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire  check_io_mem_write_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [31:0] check_io_mem_write_addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [5:0] check_io_mem_write_memWidth; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  wire [31:0] check_io_mem_write_data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
+  CheckerWithAction check ( // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:21]
     .clock(check_clock),
     .reset(check_reset),
     .io_instCommit_valid(check_io_instCommit_valid),
@@ -7429,23 +7429,23 @@ module ActionChecker(
   );
   assign check_clock = clock;
   assign check_reset = reset;
-  assign check_io_instCommit_valid = commit_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 532:23]
-  assign check_io_instCommit_excp = commit_excp; // @[sv-core/src/main/scala/svcore/Wrapper.scala 532:23]
-  assign check_io_instCommit_inst = commit_inst; // @[sv-core/src/main/scala/svcore/Wrapper.scala 532:23]
-  assign check_io_instCommit_pc = commit_pc; // @[sv-core/src/main/scala/svcore/Wrapper.scala 532:23]
-  assign check_io_instCommit_npc = commit_npc; // @[sv-core/src/main/scala/svcore/Wrapper.scala 532:23]
-  assign check_io_writeback_rs1Addr = writeback_rs1Addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:23]
-  assign check_io_writeback_rs2Addr = writeback_rs2Addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:23]
-  assign check_io_writeback_rs1Data = writeback_rs1Data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:23]
-  assign check_io_writeback_rs2Data = writeback_rs2Data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:23]
-  assign check_io_writeback_rdAddr = writeback_rdAddr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:23]
-  assign check_io_writeback_rdData = writeback_rdData; // @[sv-core/src/main/scala/svcore/Wrapper.scala 533:23]
-  assign check_io_mem_read_valid = mem_read_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 534:50]
-  assign check_io_mem_read_addr = mem_read_addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 534:50]
-  assign check_io_mem_read_memWidth = mem_read_memWidth; // @[sv-core/src/main/scala/svcore/Wrapper.scala 534:50]
-  assign check_io_mem_read_data = mem_read_data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 534:50]
-  assign check_io_mem_write_valid = mem_write_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 534:50]
-  assign check_io_mem_write_addr = mem_write_addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 534:50]
-  assign check_io_mem_write_memWidth = mem_write_memWidth; // @[sv-core/src/main/scala/svcore/Wrapper.scala 534:50]
-  assign check_io_mem_write_data = mem_write_data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 534:50]
+  assign check_io_instCommit_valid = commit_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 536:23]
+  assign check_io_instCommit_excp = commit_excp; // @[sv-core/src/main/scala/svcore/Wrapper.scala 536:23]
+  assign check_io_instCommit_inst = commit_inst; // @[sv-core/src/main/scala/svcore/Wrapper.scala 536:23]
+  assign check_io_instCommit_pc = commit_pc; // @[sv-core/src/main/scala/svcore/Wrapper.scala 536:23]
+  assign check_io_instCommit_npc = commit_npc; // @[sv-core/src/main/scala/svcore/Wrapper.scala 536:23]
+  assign check_io_writeback_rs1Addr = writeback_rs1Addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 537:23]
+  assign check_io_writeback_rs2Addr = writeback_rs2Addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 537:23]
+  assign check_io_writeback_rs1Data = writeback_rs1Data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 537:23]
+  assign check_io_writeback_rs2Data = writeback_rs2Data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 537:23]
+  assign check_io_writeback_rdAddr = writeback_rdAddr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 537:23]
+  assign check_io_writeback_rdData = writeback_rdData; // @[sv-core/src/main/scala/svcore/Wrapper.scala 537:23]
+  assign check_io_mem_read_valid = mem_read_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 538:50]
+  assign check_io_mem_read_addr = mem_read_addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 538:50]
+  assign check_io_mem_read_memWidth = mem_read_memWidth; // @[sv-core/src/main/scala/svcore/Wrapper.scala 538:50]
+  assign check_io_mem_read_data = mem_read_data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 538:50]
+  assign check_io_mem_write_valid = mem_write_valid; // @[sv-core/src/main/scala/svcore/Wrapper.scala 538:50]
+  assign check_io_mem_write_addr = mem_write_addr; // @[sv-core/src/main/scala/svcore/Wrapper.scala 538:50]
+  assign check_io_mem_write_memWidth = mem_write_memWidth; // @[sv-core/src/main/scala/svcore/Wrapper.scala 538:50]
+  assign check_io_mem_write_data = mem_write_data; // @[sv-core/src/main/scala/svcore/Wrapper.scala 538:50]
 endmodule

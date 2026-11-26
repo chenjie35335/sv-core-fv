@@ -1293,10 +1293,10 @@ module nerv #(
 			rvfi_csr_``NAME``_rmask <= 32'h ffff_ffff;	\
 			rvfi_csr_``NAME``_wmask <= 32'h ffff_ffff;	\
 			rvfi_csr_``NAME``_rdata <= csr_``NAME``_value;	\
-			rvfi_csr_``NAME``_wdata <= csr_``NAME``_wdata;
+			rvfi_csr_``NAME``_wdata <= csr_``NAME``_next;
 
 `define NERV_CSR_VAL_MRW(NAME, ADDR, VALUE) \
-	`NERV_CSR_REG_MRW(NAME, ADDR, VALUE)
+	`NERV_CSR_VAL_MRO(NAME, ADDR, VALUE)
 
 `define NERV_CSR_VAL_MRO(NAME, ADDR, VALUE) \
 			rvfi_csr_``NAME``_rmask <= 32'h ffff_ffff;	\
